@@ -1,0 +1,33 @@
+---
+import FloatingControls from "../components/FloatingControls.astro";
+import Footer from "../components/Footer.astro";
+import Navbar from "../components/Navbar.astro";
+import Waves from "../components/Waves.astro";
+import { profile } from "../data/profile";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import About from "../sections/About.astro";
+import Contact from "../sections/Contact.astro";
+import Hero from "../sections/Hero.astro";
+import Projects from "../sections/Projects.astro";
+import Resume from "../sections/Resume.astro";
+import Skills from "../sections/Skills.astro";
+---
+
+<BaseLayout title={profile.name} description={profile.description}>
+  <Navbar slot="header" />
+  <Hero />
+  <Waves into="100" />
+  <About />
+  <Waves into="300" />
+  <Skills />
+  <Waves into="100" />
+  <Resume />
+  <Waves into="300" />
+  <Projects />
+  <Waves into="100" />
+  <Contact />
+  <Fragment slot="footer">
+    <Footer />
+    <FloatingControls />
+  </Fragment>
+</BaseLayout>

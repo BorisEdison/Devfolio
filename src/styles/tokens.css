@@ -1,0 +1,86 @@
+:root {
+  color-scheme: dark;
+
+  --surface-100: #4c566a;
+  --surface-200: #434c5e;
+  --surface-300: #3b4252;
+  --surface-400: #111318;
+  --text: #ffffff;
+  --text-muted: #d0d4dc;
+  --accent-on-300: #71c9ce;
+  --accent-on-100: #a6e3e9;
+
+  --clr-accent-500: #a6e3e9;
+  --clr-accent-600: #71c9ce;
+  --clr-accent-700: #4ebabf;
+  --clr-accent-800: #00a8cc;
+  --badge-text-dark: #111318;
+  --tile: #ffffff;
+
+  --shadow-stack:
+    rgb(78 186 191 / 40%) 5px 5px, rgb(78 186 191 / 30%) 10px 10px, rgb(78 186 191 / 20%) 15px 15px,
+    rgb(78 186 191 / 10%) 20px 20px, rgb(78 186 191 / 5%) 25px 25px;
+  --shadow-lift: 0 0 5px 1px rgb(0 0 0 / 50%);
+  --text-shadow-stack:
+    rgb(78 186 191 / 10%) 0 0 2px, rgb(78 186 191 / 30%) 4px 5px 0,
+    rgb(78 186 191 / 20%) 7px 11px 0, rgb(78 186 191 / 10%) 12px 17px 0,
+    rgb(78 186 191 / 5%) 17px 23px 0;
+
+  --font-body:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans",
+    Arial, sans-serif;
+  --font-heading: "Ubuntu", var(--font-body);
+  --font-script: "Corinthia", cursive;
+
+  --fw-regular: 400;
+  --fw-semi-bold: 500;
+  --fw-bold: 700;
+
+  --fs-100: 0.8rem;
+  --fs-150: 0.96rem;
+  --fs-200: 1rem;
+  --fs-250: 1.25rem;
+  --fs-300: 1.5rem;
+  --fs-350: 1.75rem;
+  --fs-400: 2rem;
+  --fs-450: 2.25rem;
+  --fs-500: 2.5rem;
+  --fs-600: 3rem;
+  --fs-650: 3.75rem;
+  --fs-700: 4.5rem;
+  --fs-750: 5rem;
+  --fs-800: 6rem;
+
+  --content-width: 1250px;
+  --radius-sm: 7px;
+  --radius: 9px;
+  --tap-size: 2.75rem;
+  --nav-offset: 6.5rem;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --surface-100: #ecfcfd;
+  --surface-200: #eefefe;
+  --surface-300: #d9fcfc;
+  --surface-400: #cbf1f5;
+  --text: #212529;
+  --text-muted: #3d4650;
+  --accent-on-300: #16696e;
+  --accent-on-100: #16696e;
+}
+
+.surface-300 {
+  --surface: var(--surface-300);
+  --accent-text: var(--accent-on-300);
+
+  background-color: var(--surface-300);
+}
+
+.surface-100 {
+  --surface: var(--surface-100);
+  --accent-text: var(--accent-on-100);
+
+  background-color: var(--surface-100);
+}

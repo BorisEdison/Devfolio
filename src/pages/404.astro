@@ -1,0 +1,46 @@
+---
+import { profile } from "../data/profile";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title={`Page not found | ${profile.name}`}
+  description="This page does not exist."
+  keptOutOfSearch
+>
+  <section class="not-found surface-300" aria-labelledby="not-found-heading">
+    <h1 id="not-found-heading" class="section-heading">
+      Page not found
+    </h1>
+    <p>This page doesn't exist, or it has moved.</p>
+    <a class="home-link" href="/">
+      Back to the home page
+    </a>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 1.5rem;
+    min-height: 100dvh;
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+
+  .not-found p {
+    font-size: var(--fs-250);
+  }
+
+  .home-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-size);
+    padding: 0 1rem;
+    border: 2px solid var(--clr-accent-700);
+    border-radius: 8px;
+    font-weight: var(--fw-semi-bold);
+  }
+</style>

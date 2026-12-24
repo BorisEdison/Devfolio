@@ -1,0 +1,155 @@
+---
+import Icon from "../components/Icon.astro";
+import Section from "../components/Section.astro";
+import { profile, socials } from "../data/profile";
+---
+
+<Section id="contact" heading="Contact" surface="100">
+  <div class="contact-row">
+    <div class="intro">
+      <h3 class="contact-sub">Get in touch</h3>
+      <p>Have a project in mind, or just want to say hello? My inbox is always open.</p>
+      <a class="send-btn" href={`mailto:${profile.email}`}>
+        Send me an email
+        <Icon name="ri:send-plane-fill" size={20} />
+      </a>
+    </div>
+
+    <div class="details">
+      <div>
+        <h3 class="contact-sub">Email</h3>
+        <p class="value">
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        </p>
+      </div>
+      <div>
+        <h3 class="contact-sub">Address</h3>
+        <address class="value">
+          {profile.location.map((line) => (
+            <span>{line}</span>
+          ))}
+        </address>
+      </div>
+      <div>
+        <h3 class="contact-sub">Connect with me</h3>
+        <ul class="socials">
+          {socials.map((social) => (
+            <li>
+              <a class="social-link" href={social.url}>
+                <Icon name={social.icon} size={36} />
+                <span class="visually-hidden">{social.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .contact-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding-block: 88px;
+  }
+
+  .intro {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .intro p {
+    max-width: 32ch;
+    font-size: var(--fs-250);
+  }
+
+  .contact-sub {
+    margin-bottom: 0.5rem;
+    font-size: var(--fs-350);
+  }
+
+  .send-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--tap-size);
+    padding: 0 1rem;
+    border: 2px solid var(--clr-accent-700);
+    border-radius: 8px;
+    color: var(--accent-text);
+    font-weight: var(--fw-semi-bold);
+    text-transform: uppercase;
+    transition:
+      transform 300ms cubic-bezier(0.23, 1, 0.32, 1),
+      box-shadow 300ms cubic-bezier(0.23, 1, 0.32, 1),
+      background-color 300ms;
+  }
+
+  .send-btn:hover {
+    background-color: var(--clr-accent-700);
+    box-shadow: rgb(78 186 191 / 25%) 0 8px 15px;
+    color: var(--badge-text-dark);
+    transform: translateY(-2px);
+  }
+
+  .send-btn:active {
+    box-shadow: none;
+    transform: none;
+  }
+
+  .details {
+    display: grid;
+    gap: 3rem;
+    margin-top: 1.5rem;
+    text-align: end;
+  }
+
+  .value {
+    color: var(--accent-text);
+    font-style: normal;
+    font-weight: var(--fw-bold);
+  }
+
+  .value span {
+    display: block;
+  }
+
+  .socials {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+  }
+
+  .social-link {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background-color: var(--tile);
+    color: #212529;
+    transition: scale 0.2s ease;
+  }
+
+  .social-link:hover {
+    color: #212529;
+    scale: 1.07;
+  }
+
+  @media (max-width: 767.98px) {
+    .contact-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 550px) {
+    .contact-row {
+      padding-block: 16px;
+    }
+  }
+</style>

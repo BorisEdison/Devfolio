@@ -1,0 +1,267 @@
+---
+import Icon from "../components/Icon.astro";
+import RichText from "../components/RichText.astro";
+import Section from "../components/Section.astro";
+import { resumeColumns } from "../data/resume";
+---
+
+<Section id="resume" heading="Resume" surface="100">
+  <div class="columns">
+    {resumeColumns.map((column) => (
+      <div class="column">
+        {column.map((group) => (
+          <article
+            class="resume surface-300 reveal card-shadow"
+            aria-labelledby={`resume-${group.title.replace(/\W+/g, "-").toLowerCase()}`}
+          >
+            <h3
+              id={`resume-${group.title.replace(/\W+/g, "-").toLowerCase()}`}
+              class="resume-heading"
+            >
+              <Icon name={group.icon} class="resume-heading-icon" />
+              {group.title}
+            </h3>
+            <ul class="entries">
+              {group.entries.map((entry) => (
+                <li class="entry">
+                  <h4 class="entry-title">{entry.title}</h4>
+                  {entry.lines.map((line) => (
+                    <p class="entry-line">{line}</p>
+                  ))}
+                  {entry.details ? (
+                    <details class="more">
+                      <summary>
+                        {entry.date && <span class="date-badge">{entry.date}</span>}
+                        <span class="visually-hidden">, details for {entry.title}</span>
+                        <Icon name="ri:arrow-down-s-line" size={33} class="chevron" />
+                      </summary>
+                      <ul class="detail-list">
+                        {entry.details.map((detail) => (
+                          <li>
+                            <RichText parts={detail} />
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  ) : (
+                    entry.date && <span class="date-badge">{entry.date}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    ))}
+  </div>
+</Section>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-bottom: 3rem;
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .resume {
+    width: 90%;
+    margin: 36px 15px 0;
+    padding: 15px;
+    border-radius: 10px;
+  }
+
+  .resume-heading {
+    display: flex;
+    align-items: center;
+    margin: 0 0 10px 15px;
+    font-size: var(--fs-350);
+  }
+
+  .resume-heading :global(.resume-heading-icon) {
+    flex-shrink: 0;
+    margin-right: 10px;
+  }
+
+  .entry {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    gap: 0.15rem;
+    margin-left: 15px;
+    padding: 0 0 15px 25px;
+  }
+
+  .entry:last-of-type {
+    padding-bottom: 3px;
+  }
+
+  .entry::before,
+  .entry::after {
+    content: "";
+    position: absolute;
+  }
+
+  .entry::before {
+    left: 0.8px;
+    z-index: 1;
+    width: 11px;
+    height: 11px;
+    border: 3px solid #000;
+    border-radius: 50%;
+    background: var(--clr-accent-800);
+  }
+
+  .entry:first-of-type::before {
+    left: 0;
+    width: 14px;
+    height: 14px;
+  }
+
+  .entry::after {
+    top: 0;
+    left: 5px;
+    width: 3px;
+    height: 100%;
+    background: #000;
+  }
+
+  .entry:last-of-type::after {
+    border-radius: 1.5px;
+  }
+
+  .entry:hover::before {
+    animation: pulse 1.2s infinite;
+  }
+
+  .entry-title {
+    color: var(--accent-text);
+    font-size: var(--fs-250);
+    font-weight: var(--fw-semi-bold);
+    transition: color 0.3s;
+  }
+
+  .entry:hover .entry-title {
+    color: var(--clr-accent-500);
+  }
+
+  :root[data-theme="light"] .entry:hover .entry-title {
+    color: var(--text);
+  }
+
+  .entry-line {
+    color: var(--text-muted);
+  }
+
+  .entry-line:last-of-type {
+    margin-bottom: 0.25rem;
+  }
+
+  .more {
+    width: 100%;
+  }
+
+  .more summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: var(--tap-size);
+    list-style: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .more summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .more :global(.chevron) {
+    flex-shrink: 0;
+    margin-left: auto;
+    color: var(--accent-text);
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .more[open] :global(.chevron) {
+    transform: rotate(-180deg);
+  }
+
+  .detail-list {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.5rem 1rem 0 1.25rem;
+    color: var(--text-muted);
+    list-style: disc;
+  }
+
+  @keyframes pulse {
+    from {
+      box-shadow: 0 0 0 0 var(--clr-accent-800);
+    }
+
+    to {
+      box-shadow: 0 0 0 6px rgb(255 255 255 / 0%);
+    }
+  }
+
+  @media (max-width: 991.98px) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 993px) {
+    .resume {
+      width: 65%;
+    }
+  }
+
+  @media (max-width: 780px) {
+    .resume {
+      width: 85%;
+    }
+  }
+
+  @media (max-width: 550px) {
+    .resume {
+      width: 90%;
+      margin-inline: 0;
+    }
+
+    .resume-heading {
+      font-size: var(--fs-300);
+    }
+
+    .entry-title {
+      font-size: var(--fs-200);
+    }
+
+    .entry-line,
+    .detail-list {
+      font-size: var(--fs-150);
+    }
+
+    .more :global(.chevron) {
+      width: 25px;
+      height: 25px;
+    }
+  }
+
+  @media (max-height: 820px) {
+    .resume {
+      width: 90%;
+    }
+  }
+
+  @media (min-width: 1145px) {
+    .resume {
+      width: 511px;
+    }
+  }
+</style>

@@ -1,0 +1,117 @@
+---
+import Icon from "../components/Icon.astro";
+import Section from "../components/Section.astro";
+import { skillGroups } from "../data/skills";
+---
+
+<Section id="technical" heading="Technical Skills" surface="300">
+  <div class="groups">
+    {skillGroups.map((group) => (
+      <div class="group-cell">
+        <article class="group reveal card-shadow" aria-labelledby={`skills-${group.title}`}>
+          <h3 id={`skills-${group.title}`} class="group-heading">
+            {group.title}
+          </h3>
+          <ul class="skills">
+            {group.skills.map((skill) => (
+              <li class="skill">
+                <span class="tile">
+                  <Icon name={skill.icon} size="100%" />
+                </span>
+                <span class="skill-name">{skill.name}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      </div>
+    ))}
+  </div>
+</Section>
+
+<style>
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 16px 0 3rem;
+  }
+
+  .group-cell {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    margin-top: 3rem;
+  }
+
+  .group {
+    width: 21rem;
+    max-width: calc(100% - 25px);
+    padding: 1rem;
+    border-radius: var(--radius);
+    background-color: var(--surface-100);
+  }
+
+  .group-heading {
+    margin-bottom: 0.75rem;
+    font-size: var(--fs-300);
+  }
+
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem 0.5rem;
+    justify-items: center;
+  }
+
+  .skill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    text-align: center;
+  }
+
+  .tile {
+    display: block;
+    width: 60px;
+    height: 60px;
+    padding: 6px;
+    border-radius: var(--radius-sm);
+    background: var(--tile);
+    box-shadow: rgb(100 100 111 / 20%) 0 7px 29px 0;
+    transition: scale 0.2s ease;
+  }
+
+  .skill:hover .tile {
+    scale: 1.07;
+  }
+
+  .skill-name {
+    font-size: var(--fs-100);
+    line-height: 1.25;
+  }
+
+  @media (max-width: 991.98px) {
+    .groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .groups {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 550px) {
+    .groups {
+      padding-top: 0;
+    }
+
+    .tile {
+      width: 45px;
+      height: 45px;
+      padding: 5px;
+      border-radius: 6px;
+    }
+  }
+</style>

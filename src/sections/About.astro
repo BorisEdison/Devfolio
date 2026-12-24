@@ -1,0 +1,188 @@
+---
+import { Image } from "astro:assets";
+import portrait from "../assets/profile.webp";
+import Icon from "../components/Icon.astro";
+import RichText from "../components/RichText.astro";
+import Section from "../components/Section.astro";
+import { about, interests } from "../data/about";
+import { profile } from "../data/profile";
+---
+
+<Section id="about" heading="About" surface="100">
+  <div class="about-row">
+    <div class="photo-col">
+      <Image
+        class="profile-img"
+        src={portrait}
+        alt={`Portrait of ${profile.name}`}
+        width={270}
+        height={270}
+        densities={[1, 2]}
+      />
+    </div>
+    <div class="text-col">
+      <div class="about-text">
+        {about.map((paragraph) => (
+          <p>
+            <RichText parts={paragraph} />
+          </p>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub-heading">Interests</h3>
+  <ul class="interests">
+    {interests.map((interest) => (
+      <li class="interest-cell">
+        <div class="interest reveal card-shadow">
+          <Icon name={interest.icon} size={35} class="interest-icon" />
+          <span>{interest.label}</span>
+        </div>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  .about-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 3rem 0 1.5rem;
+  }
+
+  .photo-col,
+  .text-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .profile-img {
+    width: 270px;
+    height: auto;
+    border: 5px solid var(--clr-accent-700);
+    border-radius: 50%;
+    box-shadow: var(--shadow-lift);
+  }
+
+  .about-text {
+    display: grid;
+    gap: 1.5rem;
+    width: 30vw;
+    font-size: var(--fs-250);
+  }
+
+  .sub-heading {
+    margin-left: 20px;
+    padding-bottom: 15px;
+    font-size: var(--fs-350);
+    text-shadow: var(--text-shadow-stack);
+  }
+
+  .interests {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-bottom: 3rem;
+  }
+
+  .interest-cell {
+    display: flex;
+    justify-content: center;
+  }
+
+  .interest {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 16rem;
+    max-width: calc(100% - 1.5rem);
+    min-height: max(7vh, 3.75rem);
+    margin-top: 36px;
+    padding: 0.5rem 0.75rem 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-300);
+    font-size: var(--fs-250);
+    font-weight: var(--fw-semi-bold);
+    line-height: 1.2;
+    transition: scale 0.2s ease;
+  }
+
+  .interest:hover {
+    scale: 1.05;
+  }
+
+  .interest :global(.interest-icon) {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 1400px) {
+    .about-text {
+      width: 40vw;
+    }
+  }
+
+  @media (max-width: 1200px) {
+    .profile-img {
+      width: 250px;
+    }
+
+    .about-text {
+      width: 37vw;
+    }
+  }
+
+  @media (max-width: 991.98px) {
+    .about-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .interests {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 995px) {
+    .about-text {
+      width: 85vw;
+      font-size: var(--fs-200);
+    }
+
+    .text-col {
+      margin-top: 20px;
+    }
+
+    .interest {
+      font-size: var(--fs-200);
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .interests {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .interests {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 570px) {
+    .interest {
+      width: 18rem;
+      min-height: max(8vh, 3.75rem);
+    }
+
+    .profile-img {
+      width: 150px;
+    }
+  }
+
+  @media (max-width: 550px) {
+    .sub-heading {
+      font-size: var(--fs-300);
+    }
+  }
+</style>

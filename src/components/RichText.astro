@@ -1,0 +1,35 @@
+---
+import type { RichText } from "../data/types";
+
+interface Props {
+  parts: RichText;
+}
+
+const { parts } = Astro.props;
+---
+
+{parts.map((part) =>
+  typeof part === "string" ? (
+    part
+  ) : "highlight" in part ? (
+    <strong class="highlight">{part.highlight}</strong>
+  ) : (
+    <a class="inline-link" href={part.url}>
+      {part.text}
+    </a>
+  ),
+)}
+
+<style>
+  .highlight {
+    color: var(--accent-text);
+    font-weight: var(--fw-semi-bold);
+  }
+
+  .inline-link {
+    font-weight: var(--fw-bold);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+</style>

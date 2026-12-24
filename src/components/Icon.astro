@@ -1,0 +1,23 @@
+---
+import type { IconName } from "../data/types";
+import { iconSvg } from "../lib/icons";
+
+interface Props {
+  name: IconName;
+  size?: number | string;
+  class?: string;
+}
+
+const { name, size = "1em", class: className } = Astro.props;
+const { viewBox, body } = iconSvg(name);
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox={viewBox}
+  aria-hidden="true"
+  focusable="false"
+  set:html={body}
+/>

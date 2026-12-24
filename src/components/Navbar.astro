@@ -1,0 +1,270 @@
+---
+import { profile, sourceCode } from "../data/profile";
+import Icon from "./Icon.astro";
+import LogoMark from "./LogoMark.astro";
+
+const links = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Technical Skills", href: "#technical" },
+  { label: "Resume", href: "#resume" },
+  { label: "Projects", href: "#projects" },
+  { label: "Contact", href: "#contact" },
+];
+---
+
+<header class="navbar" data-navbar>
+  <nav class="nav-inner" aria-label="Main">
+    <a class="brand" href="#home">
+      <LogoMark />
+      <span class="visually-hidden">{profile.name}, home</span>
+    </a>
+    <button
+      class="menu-button"
+      type="button"
+      aria-expanded="false"
+      aria-controls="nav-menu"
+      hidden
+      data-menu-button
+    >
+      <span class="visually-hidden">Menu</span>
+      <span class="bars" aria-hidden="true"></span>
+    </button>
+    <ul id="nav-menu" class="nav-menu">
+      {links.map((link) => (
+        <li>
+          <a class="nav-link" href={link.href}>
+            {link.label}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a class="fork-link" href={sourceCode}>
+          <Icon name="ri:git-fork-line" size={23} />
+          <span class="visually-hidden">Fork this site on GitHub</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .navbar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 20;
+    padding: 24px 48px 8px;
+    background-color: var(--surface-300);
+    transition:
+      padding 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .navbar.is-scrolled {
+    --logo-size: 48px;
+    --logo-shadow: 0 0 0 transparent;
+
+    padding-block: 6px;
+    box-shadow: 0 1rem 3rem rgb(0 0 0 / 18%);
+  }
+
+  .nav-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 0.75rem;
+  }
+
+  .brand {
+    display: block;
+    border-radius: 50%;
+  }
+
+  .nav-menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0;
+  }
+
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-size);
+    padding: 0.5rem;
+    overflow: hidden;
+    color: var(--accent-on-300);
+    font-size: var(--fs-250);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .nav-link::before {
+    content: "";
+    position: absolute;
+    bottom: 6px;
+    left: 0.5rem;
+    width: calc(100% - 1rem);
+    height: 3px;
+    background: var(--clr-accent-800);
+    opacity: 0;
+    transform: translateX(-110%);
+  }
+
+  .nav-link:hover {
+    color: var(--clr-accent-500);
+  }
+
+  :root[data-theme="light"] .nav-link:hover {
+    color: var(--text);
+  }
+
+  .nav-link:hover::before {
+    opacity: 1;
+    transform: translateX(0);
+    transition:
+      0.5s transform ease,
+      0.8s opacity ease;
+  }
+
+  .fork-link {
+    display: inline-grid;
+    place-items: center;
+    width: 50px;
+    height: 35px;
+    margin: 4px 4px 4px 0.5rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--clr-accent-700);
+    color: var(--badge-text-dark);
+    transition:
+      transform 300ms cubic-bezier(0.23, 1, 0.32, 1),
+      box-shadow 300ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .fork-link:hover {
+    box-shadow: rgb(78 186 191 / 25%) 0 8px 15px;
+    color: var(--badge-text-dark);
+    transform: translateY(-2px);
+  }
+
+  .menu-button {
+    display: none;
+    width: var(--tap-size);
+    height: var(--tap-size);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .bars,
+  .bars::before,
+  .bars::after {
+    position: relative;
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin-inline: auto;
+    border-radius: 4px;
+    background-color: var(--clr-accent-700);
+    transition: transform 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .bars::before,
+  .bars::after {
+    content: "";
+    position: absolute;
+  }
+
+  .bars::before {
+    top: -10px;
+  }
+
+  .bars::after {
+    top: 10px;
+  }
+
+  .navbar.is-open .bars {
+    transform: rotate(765deg);
+    background-color: transparent;
+  }
+
+  .navbar.is-open .bars::before {
+    transform: translateY(10px);
+    background-color: var(--clr-accent-700);
+  }
+
+  .navbar.is-open .bars::after {
+    transform: translateY(-10px) rotate(90deg);
+    background-color: var(--clr-accent-700);
+  }
+
+  @media (max-width: 1200px) {
+    .navbar {
+      padding-inline: 18px;
+    }
+  }
+
+  @media (max-width: 61.999em) {
+    .navbar.is-open {
+      box-shadow: 0 1rem 3rem rgb(0 0 0 / 18%);
+    }
+
+    .menu-button:not([hidden]) {
+      display: block;
+    }
+
+    .nav-menu {
+      flex-basis: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-block: 0.5rem;
+    }
+
+    :global(.js) .nav-menu {
+      display: none;
+    }
+
+    :global(.js) .navbar.is-open .nav-menu {
+      display: flex;
+    }
+
+    .nav-link {
+      padding-inline: 0;
+    }
+
+    .nav-link::before {
+      left: 0;
+      width: 100%;
+    }
+
+    .fork-link {
+      margin-left: 0;
+    }
+  }
+
+  @media (max-width: 550px) {
+    .navbar {
+      --logo-size: 48px;
+
+      padding-inline: 14px;
+    }
+  }
+
+  @media (max-height: 820px) {
+    .navbar {
+      padding-top: 14px;
+    }
+  }
+
+  @media (max-height: 635px) {
+    .navbar {
+      --logo-size: 48px;
+
+      padding-block: 6px;
+    }
+  }
+</style>

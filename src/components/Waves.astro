@@ -1,0 +1,75 @@
+---
+interface Props {
+  into: "100" | "300";
+}
+
+const { into } = Astro.props;
+const layers = into === "100" ? ["400", "300", "200", "100"] : ["200", "300", "400", "300"];
+const offsets = [0, 3, 5, 7];
+const wave = "M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z";
+---
+
+<svg
+  class="waves"
+  viewBox="0 24 150 28"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  {layers.map((layer, index) => (
+    <g transform={`translate(48 ${String(offsets[index])})`}>
+      <path d={wave} fill={`var(--surface-${layer})`} />
+    </g>
+  ))}
+</svg>
+
+<style>
+  .waves {
+    width: 100%;
+    height: 15vh;
+    min-height: 100px;
+    max-height: 150px;
+    margin-bottom: -1px;
+  }
+
+  path {
+    animation: move-forever 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+  }
+
+  g:nth-child(1) path {
+    animation-delay: -2s;
+    animation-duration: 7s;
+  }
+
+  g:nth-child(2) path {
+    animation-delay: -3s;
+    animation-duration: 10s;
+  }
+
+  g:nth-child(3) path {
+    animation-delay: -4s;
+    animation-duration: 13s;
+  }
+
+  g:nth-child(4) path {
+    animation-delay: -5s;
+    animation-duration: 20s;
+  }
+
+  @keyframes move-forever {
+    from {
+      transform: translate3d(-90px, 0, 0);
+    }
+
+    to {
+      transform: translate3d(85px, 0, 0);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .waves {
+      height: 40px;
+      min-height: 40px;
+    }
+  }
+</style>

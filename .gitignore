@@ -1,5 +1,12 @@
-# General
+dist/
+.astro/
+node_modules/
+.wrangler/
+test-results/
+playwright-report/
+npm-debug.log*
+.env
+.env.*
 .DS_Store
 .AppleDouble
 .LSOverride
-**/node_modules

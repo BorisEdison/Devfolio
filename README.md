@@ -3,8 +3,13 @@
   <a href="https://devfolio.borisedison.in/" target="_blank">devfolio.borisedison.in</a>
 </h2>
 <h4 align="center">Portfolio Website Template</h4>
+<p align="center">
+  <a href="https://devfolio.borisedison.in/" target="_blank"><strong>Live demo</strong></a>
+</p>
 <div align="center">
-  <img alt="Devfolio home page with a name, a headline and an illustration of a developer at a desk" src="public/og.png" />
+  <a href="https://devfolio.borisedison.in/" target="_blank">
+    <img alt="Devfolio home page with a name, a headline and an illustration of a developer at a desk" src="public/og.png" />
+  </a>
 </div>
 
 # Built With

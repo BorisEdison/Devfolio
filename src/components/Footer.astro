@@ -1,0 +1,21 @@
+---
+import { profile } from "../data/profile";
+---
+
+<footer class="footer surface-300">
+  <p>
+    Made with{" "}
+    <span aria-label="love" role="img">
+      ❤️
+    </span>{" "}
+    by {profile.name}
+  </p>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+  }
+</style>

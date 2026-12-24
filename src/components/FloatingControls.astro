@@ -1,0 +1,88 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<button
+  class="floating theme-toggle"
+  type="button"
+  hidden
+  data-theme-toggle
+  data-label-to-dark="Switch to dark theme"
+  data-label-to-light="Switch to light theme"
+  aria-label="Switch theme"
+>
+  <Icon name="ri:sun-fill" size={28} class="to-light" />
+  <Icon name="ri:moon-fill" size={28} class="to-dark" />
+</button>
+
+<a class="floating back-to-top" href="#home" data-back-to-top>
+  <Icon name="ri:arrow-up-s-line" size={36} />
+  <span class="visually-hidden">Back to top</span>
+</a>
+
+<style>
+  .floating {
+    position: fixed;
+    bottom: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    width: clamp(var(--tap-size), 6vh, 3.5rem);
+    height: clamp(var(--tap-size), 6vh, 3.5rem);
+    margin: 15px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--clr-accent-700);
+    box-shadow: var(--shadow-lift);
+    color: var(--badge-text-dark);
+    cursor: pointer;
+  }
+
+  .floating:hover {
+    background-color: var(--clr-accent-600);
+    color: var(--badge-text-dark);
+  }
+
+  .theme-toggle {
+    left: 0;
+  }
+
+  .theme-toggle[hidden] {
+    display: none;
+  }
+
+  .back-to-top {
+    right: 0;
+  }
+
+  :global(.js) .back-to-top:not(.is-visible) {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .back-to-top {
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s;
+  }
+
+  .theme-toggle :global(.to-dark) {
+    display: none;
+  }
+
+  :global([data-theme="light"]) .theme-toggle :global(.to-dark) {
+    display: block;
+  }
+
+  :global([data-theme="light"]) .theme-toggle :global(.to-light) {
+    display: none;
+  }
+
+  @media (max-height: 750px) {
+    .floating {
+      width: clamp(var(--tap-size), 7vh, 3.5rem);
+      height: clamp(var(--tap-size), 7vh, 3.5rem);
+    }
+  }
+</style>

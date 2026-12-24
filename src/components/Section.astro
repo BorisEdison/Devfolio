@@ -1,0 +1,24 @@
+---
+interface Props {
+  id: string;
+  heading: string;
+  surface: "100" | "300";
+}
+
+const { id, heading, surface } = Astro.props;
+---
+
+<section id={id} class:list={["section", `surface-${surface}`]} aria-labelledby={`${id}-heading`}>
+  <div class="content">
+    <h2 id={`${id}-heading`} class="section-heading">
+      {heading}
+    </h2>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .content {
+    padding-inline: 0.75rem;
+  }
+</style>

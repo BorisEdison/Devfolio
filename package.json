@@ -1,0 +1,46 @@
+{
+  "name": "devfolio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "test": "npm run build && playwright test",
+    "verify": "npm run format:check && npm run lint && npm test",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource/corinthia": "5.3.1",
+    "@fontsource/ubuntu": "5.3.1",
+    "@iconify-json/logos": "1.2.21",
+    "@iconify-json/ri": "1.2.10",
+    "@iconify-json/simple-icons": "1.2.107",
+    "@iconify/utils": "3.1.8",
+    "astro": "7.3.8"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.10",
+    "@axe-core/playwright": "4.13.0",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.63.0",
+    "eslint": "10.12.0",
+    "eslint-plugin-astro": "3.2.1",
+    "globals": "17.13.0",
+    "playwright-core": "1.63.0",
+    "prettier": "3.9.10",
+    "prettier-plugin-astro": "1.1.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.71.2",
+    "wrangler": "4.177.0"
+  }
+}

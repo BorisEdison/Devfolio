@@ -1,0 +1,200 @@
+---
+import { Image } from "astro:assets";
+import Icon from "../components/Icon.astro";
+import Section from "../components/Section.astro";
+import { projects } from "../data/projects";
+---
+
+<Section id="projects" heading="Projects" surface="300">
+  <div class="grid">
+    {projects.map((project) => (
+      <div class="cell">
+        <article
+          class="project surface-100 reveal card-shadow"
+          aria-labelledby={`project-${project.name.replace(/\W+/g, "-").toLowerCase()}`}
+        >
+          <figure class="figure">
+            <Image
+              class="project-img"
+              src={project.image}
+              alt={project.imageAlt}
+              widths={[510, 1020]}
+              sizes="(max-width: 991px) 85vw, 540px"
+            />
+          </figure>
+          <div class="title-row">
+            <h3
+              id={`project-${project.name.replace(/\W+/g, "-").toLowerCase()}`}
+              class="project-heading"
+            >
+              {project.name}
+            </h3>
+            <div class="links">
+              {project.source && (
+                <a class="icon-link" href={project.source}>
+                  <Icon name="ri:github-fill" size={35} />
+                  <span class="visually-hidden">Source code for {project.name}</span>
+                </a>
+              )}
+              {project.live && (
+                <a class="icon-link" href={project.live}>
+                  <Icon name="ri:external-link-line" size={35} />
+                  <span class="visually-hidden">Live site for {project.name}</span>
+                </a>
+              )}
+            </div>
+          </div>
+          <ul class="badges" aria-label="Built with">
+            {project.built.map((tech) => (
+              <li
+                class:list={["badge", tech.text === "light" ? "badge-light" : "badge-dark"]}
+                style={`background-color: ${tech.background}`}
+              >
+                <Icon name={tech.icon} size={16} />
+                {tech.name}
+              </li>
+            ))}
+          </ul>
+          <p class="summary">{project.summary}</p>
+          <span class="date-badge">{project.date}</span>
+        </article>
+      </div>
+    ))}
+  </div>
+</Section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-bottom: 3rem;
+  }
+
+  .cell {
+    display: flex;
+    justify-content: center;
+    margin-top: 3rem;
+  }
+
+  .project {
+    width: 90%;
+    padding: 1rem;
+    border-radius: var(--radius);
+  }
+
+  .figure {
+    margin: 0 0 1rem;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    box-shadow:
+      rgb(9 30 66 / 25%) 0 4px 8px -2px,
+      rgb(9 30 66 / 8%) 0 0 0 1px;
+    transition: box-shadow 0.5s ease-in-out;
+  }
+
+  .figure:hover {
+    box-shadow: rgb(78 186 191 / 35%) 0 5px 15px;
+  }
+
+  .project-img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.5s ease-in-out;
+  }
+
+  .figure:hover .project-img {
+    transform: scale(1.15);
+  }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: var(--tap-size);
+    padding-top: 0.5rem;
+  }
+
+  .project-heading {
+    color: var(--accent-text);
+    font-size: var(--fs-300);
+  }
+
+  .links {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .icon-link {
+    display: grid;
+    place-items: center;
+    min-width: var(--tap-size);
+    min-height: var(--tap-size);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+  }
+
+  .icon-link:hover {
+    color: var(--clr-accent-700);
+  }
+
+  :root[data-theme="light"] .icon-link:hover {
+    color: var(--accent-text);
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0.25rem -2px 0.75rem;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 4px 2px;
+    padding: 5px 7px;
+    border-radius: var(--radius-sm);
+    box-shadow: rgb(0 0 0 / 15%) 0 2px 8px;
+    font-size: var(--fs-100);
+    font-weight: var(--fw-bold);
+  }
+
+  .badge-light {
+    color: #ffffff;
+  }
+
+  .badge-dark {
+    color: var(--badge-text-dark);
+  }
+
+  .summary {
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+    font-size: var(--fs-150);
+  }
+
+  @media (max-width: 991.98px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 993px) {
+    .project {
+      width: 65%;
+    }
+  }
+
+  @media (max-width: 780px) {
+    .project {
+      width: 85%;
+    }
+  }
+
+  @media (max-height: 820px) {
+    .project {
+      width: 85%;
+    }
+  }
+</style>
